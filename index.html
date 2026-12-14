@@ -1,100 +1,286 @@
-<!DOCTYPE html> 
-<html lang="zh">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>game</title>
-</head>
-<body>
-    <button onclick="openBlank()" style="display:none; padding:15px; margin:20px auto; font-size:16px; cursor:pointer;">game</button>
-    <script>
-        const mcHTML = `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <title>Google Classroom</title>
-    <style>
-        :root {
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --bg: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: var(--bg); color: var(--text-main); padding: 40px 20px; overflow-y: auto; }
-        
-        header { text-align: center; margin-bottom: 45px; }
-        header h1 { font-size: 2.6rem; background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px; }
-        
-        .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
-        .game-card { background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid #334155; display: flex; flex-direction: column; transition: transform 0.3s, border-color 0.3s; }
-        .game-card:hover { transform: translateY(-5px); border-color: var(--primary); }
-        
-        .game-cover { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; background: linear-gradient(135deg, #1e1b4b, #311042); user-select: none; }
-        .game-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
-        .game-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; text-align: center; }
-        
-        .play-btn { background: var(--primary); color: white; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; width: 100%; margin-top: auto; transition: background 0.2s; }
-        .play-btn:hover { background: var(--primary-hover); }
-        /* 全屏游戏区样式 */
-        .fullscreen-iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 9999; background: black; }
-    </style>
-</head>
-<body>
-    <header><h1>game hub</h1></header>
-    
-    <div class="game-grid">
-        
-        
-        <!-- 游戏 2 -->
-        <div class="game-card">
-            <div class="game-cover">⛏️</div>
-            <div class="game-info">
-                <div class="game-title">ruian client</div>
-                <button class="play-btn" onclick="loadGame('https://andy78gg.github.io/r-client/wasm/')">Start Game</button>
-            </div>
-        </div>
-        
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google Classroom</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
+<style>
+  :root{
+    --primary:#6366f1; --primary-hover:#4f46e5; --bg:#0f172a;
+    --card-bg:#1e293b; --line:#334155; --text-main:#f8fafc;
+    --dim:#94a3b8; --bad:#ff5f5f; --ok:#35c48b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', system-ui, -apple-system, sans-serif}
+  html,body{min-height:100%}
+  body{background:var(--bg); color:var(--text-main); padding:40px 20px; overflow-y:auto}
 
-    <script>
-        // 游戏点击事件：在当前 about:blank 内覆盖全屏加载游戏
-        // 支持 3D 视角锁定、全屏、手柄
-        function loadGame(targetUrl) {
-            const iframe = document.createElement('iframe');
-            iframe.src = targetUrl;
-            iframe.className = 'fullscreen-iframe';
-            iframe.setAttribute('allow', 'autoplay; gamepad; fullscreen; pointer-lock');
-            iframe.setAttribute('allowfullscreen', 'true');
-            document.body.appendChild(iframe);
-            document.title = "Google Classroom"; 
-        }
-        // 针对部分特殊 H5 游戏（如 dadish），如果遇到嵌套黑屏，可以选用该备用方法
-        function openGameOutside(targetUrl) {
-            loadGame(targetUrl);
-        }
-    <\/script>
-</body>
-</html>`;
-        // 核心跳转机制
-        function openBlank() {
-            const blankWin = window.open('about:blank', '_blank');
-            if (blankWin) {
-                blankWin.document.open();
-                blankWin.document.write(mcHTML);
-                blankWin.document.close();
-                
-                // 将原 GitHub 标签页也强制洗白成 about:blank 隐藏痕迹
-                window.location.replace('about:blank');
-            } else {
-                // 如果被浏览器拦截，显示后备按钮供手动点击
-                document.querySelector('button').style.display = 'block';
-                alert('游戏中心启动失败：请点击屏幕上的按钮，并在浏览器右上角允许弹窗！');
-            }
-        }
-        // 页面一加载就执行
-        window.addEventListener('load', function() {
-            setTimeout(openBlank, 100);
-        });
-    </script>
+  /* ===== password gate ===== */
+  .gate-wrap{min-height:calc(100vh - 80px); display:flex; align-items:center; justify-content:center}
+  .card{
+    width:100%; max-width:360px; background:var(--card-bg); border:1px solid var(--line);
+    border-radius:16px; padding:26px 22px; box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .badge{
+    width:44px; height:44px; border-radius:12px; margin-bottom:16px;
+    display:flex; align-items:center; justify-content:center;
+    background:#172033; border:1px solid var(--line);
+  }
+  .badge svg{width:20px; height:20px; stroke:var(--primary); fill:none; stroke-width:1.8}
+  .card h1{font-size:17px; font-weight:600; margin-bottom:6px; letter-spacing:.2px}
+  .sub{font-size:13px; line-height:1.5; color:var(--dim); margin-bottom:20px}
+  form{display:flex; flex-direction:column; gap:10px}
+  input[type=password]{
+    width:100%; padding:11px 13px; font-size:15px; letter-spacing:2px; color:var(--text-main);
+    background:#0f1a2b; border:1px solid var(--line); border-radius:10px; outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=password]::placeholder{letter-spacing:0; color:#64748b}
+  input[type=password]:focus{border-color:var(--primary); box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+  button{
+    font-weight:600; cursor:pointer; border:0; border-radius:10px;
+    transition:filter .15s, background .15s;
+  }
+  #go{width:100%; padding:11px 13px; font-size:14px; color:#fff; background:var(--primary)}
+  #go:hover{background:var(--primary-hover)}
+  #go:disabled{opacity:.55; cursor:not-allowed}
+  .msg{min-height:18px; font-size:12px; color:var(--bad)}
+  .msg.ok{color:var(--ok)}
+  .shake{animation:shake .35s}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)} 40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)} 80%{transform:translateX(3px)}
+  }
+
+  /* ===== game hub ===== */
+  #hub header{text-align:center; margin-bottom:45px}
+  #hub h1{
+    font-size:2.6rem; letter-spacing:1px;
+    background:linear-gradient(to right, #818cf8, #c084fc);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+  }
+  .game-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:25px; max-width:1200px; margin:0 auto}
+  .game-card{
+    background:var(--card-bg); border:1px solid var(--line); border-radius:16px;
+    overflow:hidden; display:flex; flex-direction:column;
+    transition:transform .3s, border-color .3s;
+  }
+  .game-card:hover{transform:translateY(-5px); border-color:var(--primary)}
+  .game-cover{
+    height:120px; display:flex; align-items:center; justify-content:center;
+    font-size:3.5rem; user-select:none; background:linear-gradient(135deg, #1e1b4b, #311042);
+  }
+  .game-info{padding:20px; flex-grow:1; display:flex; flex-direction:column}
+  .game-title{font-size:1.1rem; font-weight:700; text-align:center; margin-bottom:15px}
+  .play-btn{
+    margin-top:auto; width:100%; padding:10px; font-size:14px;
+    color:#fff; background:var(--primary); border-radius:8px;
+  }
+  .play-btn:hover{background:var(--primary-hover)}
+  .fullscreen-iframe{position:fixed; inset:0; width:100%; height:100%; border:none; z-index:9999; background:#000}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOCK SCREEN ===================== -->
+<div class="gate-wrap" id="gate">
+  <div class="card">
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+    </div>
+    <h1>Password required</h1>
+    <p class="sub">This page is locked. Enter the password to continue.</p>
+    <form id="form" autocomplete="off">
+      <input id="pw" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit" id="go">Continue</button>
+      <span class="msg" id="msg"></span>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== GAME HUB (same tab, no popup) ===================== -->
+<main id="hub" hidden>
+  <header><h1>game hub</h1></header>
+  <div class="game-grid">
+    <div class="game-card">
+      <div class="game-cover"><span>⛏️</span></div>
+      <div class="game-info">
+        <div class="game-title"><span>ruian client</span></div>
+        <button class="play-btn" onclick="loadGame('https://andy78gg.github.io/r-client/wasm/')"><span>Start Game</span></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* =====================================================================
+   CONFIG — edit this block only
+   ===================================================================== */
+var CONFIG = {
+  // Tab title shown in the tab strip / bookmarks. "" = blank title
+  MASK_TITLE: "Google Classroom",
+
+  // SHA-256 of the password (the plain password is never stored in this file)
+  PASS_SHA256: "3b87ef0e90a6181fa315d42ccb3b7bf470300a4aef95150268452d7f6f26d026",
+  // Fallback hash for browsers without crypto.subtle (xor-djb2 of "9178666")
+  PASS_FALLBACK: 2041287988,
+
+  // Keep the unlock for N minutes inside the same tab. 0 = ask on every load
+  REMEMBER_MINUTES: 0,
+
+  // Wrong-password throttling
+  MAX_TRIES: 5,
+  LOCK_SECONDS: 30
+};
+
+/* =====================================================================
+   TAB MASK — blank icon, clean address bar (no query / hash)
+   ===================================================================== */
+(function mask(){
+  document.title = CONFIG.MASK_TITLE;
+  try {
+    if (location.search || location.hash) history.replaceState(null, "", location.pathname);
+  } catch (e) {}
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) document.title = CONFIG.MASK_TITLE;
+  });
+})();
+
+/* =====================================================================
+   HASHING
+   ===================================================================== */
+function sha256hex(str){
+  if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return Promise.resolve(null);
+  var buf = new TextEncoder().encode(str);
+  return crypto.subtle.digest("SHA-256", buf).then(function(h){
+    return Array.prototype.map.call(new Uint8Array(h), function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }).catch(function(){ return null; });
+}
+function fallbackHash(str){
+  var h = 5381;
+  for (var i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+var $gate = document.getElementById("gate");
+var $hub  = document.getElementById("hub");
+var $form = document.getElementById("form");
+var $pw   = document.getElementById("pw");
+var $msg  = document.getElementById("msg");
+var $go   = document.getElementById("go");
+
+var OK_KEY = "gate_ok_at";
+var FAIL_KEY = "gate_fail";
+
+function readJSON(key){ try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+function writeJSON(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function sessionGet(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function sessionSet(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+function isRemembered(){
+  if (!CONFIG.REMEMBER_MINUTES) return false;
+  var at = parseInt(sessionGet(OK_KEY) || "0", 10);
+  return !!at && (Date.now() - at) < CONFIG.REMEMBER_MINUTES * 60000;
+}
+function remainLock(){
+  var f = readJSON(FAIL_KEY);
+  if (!f) return 0;
+  var left = (f.until || 0) - Date.now();
+  return left > 0 ? Math.ceil(left / 1000) : 0;
+}
+
+/* =====================================================================
+   UNLOCK — renders the hub right here, in this tab, no window.open
+   ===================================================================== */
+function unlock(){
+  sessionSet(OK_KEY, String(Date.now()));
+  writeJSON(FAIL_KEY, null);
+  $gate.hidden = true;
+  $hub.hidden = false;
+  document.title = CONFIG.MASK_TITLE;
+}
+
+/* =====================================================================
+   VERIFY
+   ===================================================================== */
+function deny(text){
+  $msg.className = "msg";
+  $msg.textContent = text;
+  $gate.classList.remove("shake");
+  void $gate.offsetWidth;
+  $gate.classList.add("shake");
+  $pw.value = "";
+  $pw.focus();
+}
+function tickLock(){
+  var left = remainLock();
+  if (left > 0) {
+    $go.disabled = true; $pw.disabled = true;
+    $msg.className = "msg";
+    $msg.textContent = "Too many attempts. Try again in " + left + "s.";
+    setTimeout(tickLock, 500);
+  } else {
+    $go.disabled = false; $pw.disabled = false;
+    var fail = readJSON(FAIL_KEY);
+    if (fail && fail.count >= CONFIG.MAX_TRIES) writeJSON(FAIL_KEY, { count: 0 });
+    $msg.textContent = "";
+    $pw.focus();
+  }
+}
+
+$form.addEventListener("submit", function(e){
+  e.preventDefault();
+  if (remainLock() > 0) { tickLock(); return; }
+  var val = $pw.value.trim();
+  if (!val) { deny("Enter the password."); return; }
+
+  sha256hex(val).then(function(hex){
+    var ok = hex ? (hex === CONFIG.PASS_SHA256) : (fallbackHash(val) === CONFIG.PASS_FALLBACK);
+    if (ok) { $msg.className = "msg ok"; $msg.textContent = "Unlocked."; unlock(); return; }
+
+    var fail = readJSON(FAIL_KEY) || { count: 0 };
+    fail.count = (fail.count || 0) + 1;
+    writeJSON(FAIL_KEY, fail);
+    if (fail.count >= CONFIG.MAX_TRIES) {
+      var f = readJSON(FAIL_KEY); f.until = Date.now() + CONFIG.LOCK_SECONDS * 1000;
+      writeJSON(FAIL_KEY, f); tickLock();
+    } else {
+      deny("Wrong password. " + (CONFIG.MAX_TRIES - fail.count) + " attempt(s) left.");
+    }
+  });
+});
+
+/* =====================================================================
+   GAME LAUNCHER — fullscreen iframe in the current tab
+   ===================================================================== */
+function loadGame(targetUrl){
+  var iframe = document.createElement("iframe");
+  iframe.src = targetUrl;
+  iframe.className = "fullscreen-iframe";
+  iframe.setAttribute("allow", "autoplay; gamepad; fullscreen; pointer-lock");
+  iframe.setAttribute("allowfullscreen", "true");
+  document.body.appendChild(iframe);
+  document.title = CONFIG.MASK_TITLE;
+}
+function openGameOutside(targetUrl){ loadGame(targetUrl); }
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+if (isRemembered()) {
+  unlock();
+} else {
+  if (remainLock() > 0) tickLock();
+  else $pw.focus();
+}
+</script>
 </body>
 </html>
