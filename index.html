@@ -72,6 +72,17 @@
             var input = document.getElementById('pw-input');
             var btn = document.getElementById('pw-btn');
             var msg = document.getElementById('pw-msg');
+            // 只验证一次：通过后记住，以后再打开直接跳过密码
+            function remember() {
+                try { localStorage.setItem('pw_ok', '1'); } catch (e) {}
+            }
+            function hasPassed() {
+                try { return localStorage.getItem('pw_ok') === '1'; } catch (e) { return false; }
+            }
+            if (hasPassed()) {
+                gate.parentNode.removeChild(gate);
+                return;
+            }
             function check() {
                 var v = input.value.trim();
                 var ok = v.length === KEY.length;
@@ -80,6 +91,7 @@
                 }
                 if (ok) {
                     msg.textContent = '';
+                    remember();
                     gate.parentNode.removeChild(gate);
                     input.blur();
                 } else {
